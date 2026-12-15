@@ -16,3 +16,10 @@ This is a reusable checklist, not evidence that a sprint has passed. Record per-
 - [ ] Human review before merge or production changes.
 
 Every gate must be reported as PASS, FAIL, BLOCKED, or N/A, with a command, evidence, or reason. Never claim a blocked gate passed. No release or merge when required gates are unresolved.
+
+## First pilot: verification before expansion
+
+- Outcome: confirm skill discovery in a fresh Codex session and reproduce the existing browser smoke flow using fictional inputs; address at most one evidenced issue if time permits.
+- Acceptance: record discovered skills, exact baseline, test outcomes and evidence from desktop and mobile; check horizontal overflow and unexpected console/page errors. If no defect is found, deliver a verification-only handoff.
+- Out of scope: new features, broad cleanup, dependency upgrades, new paid services, production deployments, and merge operations.
+- Stop after 30 minutes, when the scoped gates pass, when remaining included usage is low, or when an authorization or environment blocker remains. Do not claim unexecuted checks passed.
