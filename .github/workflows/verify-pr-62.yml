@@ -1,0 +1,36 @@
+name: Chromium verification for dependency PR 62
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/verify-pr-62.yml
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    if: github.head_ref == 'verification/browser-pr-62' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Check out the reviewed dependency commit
+        uses: actions/checkout@v7
+        with:
+          ref: e3a39b6d8bbeb763611321178bb19e64964b3ced
+          persist-credentials: false
+      - name: Confirm source revision
+        run: test "$(git rev-parse HEAD)" = "e3a39b6d8bbeb763611321178bb19e64964b3ced"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install Chromium
+        run: ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Test production build in Chromium
+        run: npm run test:e2e -- --project=chromium --workers=1
