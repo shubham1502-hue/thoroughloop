@@ -29,3 +29,10 @@
 - Do not access or expose secret values, real customer data, employer material, or private notes; use fictional fixtures and local test environments. Do not bypass preview authentication. Preserve existing optional integration behavior unless explicitly authorized.
 - Preserve the local-first boundary and deterministic core. Avoid new dependencies, broad refactors, or unsupported claims about users, revenue, integrations, or AI capabilities unless explicitly scoped and evidenced.
 - Verify the exact candidate diff with lint, typecheck, tests, build and git diff --check. Run the existing Playwright suite for browser changes; report unavailable checks as blocked. Use a human-reviewed PR for handoff.
+
+## Usage budget
+
+- Use only the existing subscription's included allowance. No metered API calls, paid credits or resets, upgrades, paid runners or new paid services. Do not switch to API-key authentication to bypass a limit.
+- Prefer one agent for routine work. For substantial changes, use at most two concurrent agents by default, with reviewers read-only and delegated only where independent work adds value. Do not create nested agent trees.
+- First pilot: one bounded 30-minute supervised session at medium effort, one reproducible issue at most. Before starting, check remaining included usage in the client. Stop if usage is low, unavailable to verify, or a paid continuation is offered; save the handoff and wait for the next included reset. Reserve at least half of the visible weekly allowance for other work as a conservative planning target. Never interpret this target as a guaranteed quota control.
+- Persistent runs are opt-in only after the pilot succeeds, with an explicit deadline and stop conditions. Never schedule open-ended or automatic overnight runs.
